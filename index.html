@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Oxford Innovation Portfolio — IP Course Proposal (5 pages)</title>
+<meta name="description" content="Multi-page questionnaire for Oxford Innovation Portfolio course proposals." />
+<style>
+  :root{--accent:#0b5fff;--muted:#6b7280;--bg:#f7fafc}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;margin:0;background:var(--bg);color:#0b1220}
+  .wrap{max-width:980px;margin:28px auto;padding:18px}
+  header{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+  header h1{margin:0;font-size:20px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(12,18,36,0.06)}
+  .progress{height:10px;background:#e6e9ef;border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3b82f6);width:0%}
+  .page{display:none}
+  .page.active{display:block}
+  h2.page-title{font-size:16px;margin:6px 0 12px}
+  ol.questions{padding-left:18px;margin:0}
+  li.q{margin:10px 0}
+  .sub{margin:8px 0 0;padding-left:14px}
+  label{display:block;font-weight:600;margin-bottom:6px;color:#0f172a;font-size:13px}
+  input[type="text"], input[type="date"], input[type="time"], textarea, select{
+    width:100%;padding:8px;border:1px solid #e6e9ef;border-radius:8px;font-size:14px;background:#fff;
+  }
+  textarea{min-height:72px;resize:vertical}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .small{font-size:13px;color:var(--muted)}
+  .actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;align-items:center}
+  .actions .right{display:flex;gap:10px}
+  button{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+  button.ghost{background:#fff;border:1px solid #e6e9ef;color:#0b1220}
+  @media(max-width:760px){.grid-2{grid-template-columns:1fr}.actions{flex-direction:column-reverse;align-items:stretch}}
+  footer.small{margin-top:12px;text-align:right;color:var(--muted);font-size:13px}
+  .note{font-size:13px;color:#334155;margin-top:6px}
+  .inline{display:inline-block;margin-right:8px}
+  .yesno{width:140px}
+  .weeks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .week-box{min-height:48px;padding:8px;border:1px solid #eef2ff;border-radius:6px;background:#fbfdff}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect rx='8' width='48' height='48' fill='%230b5fff'/><text x='50%' y='58%' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>OX</text></svg>" alt="OX" width="48" height="48">
+      <div>
+        <h1>Oxford Innovation Portfolio — IP Course Proposal</h1>
+        <div class="small">Five pages — questions numbered, sub-fields where needed, yes/no dropdowns and date pickers.</div>
+      </div>
+    </header>
+
+    <main class="card" role="main">
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+      <form id="proposalForm" autocomplete="off" novalidate>
+
+        <!-- PAGE 1 -->
+        <section class="page active" data-page="1">
+          <h2 class="page-title">Page 1 — Course details</h2>
+          <ol class="questions">
+            <li class="q">
+              <label>1. Course Title</label>
+              <input type="text" name="course_title" required>
+            </li>
+
+            <li class="q">
+              <label>2. Division</label>
+              <input type="text" name="division">
+            </li>
+
+            <li class="q">
+              <label>3. Portfolio</label>
+              <input type="text" name="portfolio">
+            </li>
+
+            <li class="q">
+              <label>4. Format</label>
+              <input type="text" name="format">
+            </li>
+
+            <li class="q">
+              <label>5. Repeat Course?</label>
+              <select name="repeat_course" class="yesno">
+                <option value=""></option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+              <div class="sub">
+                <label>5a. If YES, details</label>
+                <textarea name="repeat_details"></textarea>
+              </div>
+            </li>
+
+            <li class="q">
+              <label>6. CCI</label>
+              <input type="text" name="cci">
+            </li>
+
+            <li class="q">
+              <label>7. Contract type</label>
+              <input type="text" name="contract_type">
+            </li>
+
+            <li class="q">
+              <label>8. VLE Population deadline</label>
+              <input type="date" name="vle_population_deadline">
+            </li>
+
+            <li class="q">
+              <label>9. Schedule of work</label>
+              <textarea name="schedule_of_work"></textarea>
+            </li>
+
+            <li class="q">
+              <label>10. SSO Required</label>
+              <select name="sso_required" class="yesno">
+                <option value=""></option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </li>
+
+            <li class="q">
+              <label>11. Copyright and IP clearance</label>
+              <select name="copyright_ip_clearance_yesno" class="yesno">
+                <option value=""></option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+              <div class="sub">
+                <label>11a. Details (if applicable)</label>
+                <textarea name="copyright_ip_clearance_details"></textarea>
+              </div>
+            </li>
+
+            <li class="q">
+              <label>12. Course Image (file name or URL)</label>
+              <input type="text" name="course_image">
+            </li>
+          </ol>
+        </section>
+
+        <!-- PAGE 2 -->
+        <section class="page" data-page="2">
+          <h2 class="page-title">Page 2 — Tutor details & Class details</h2>
+          <ol class="questions">
+            <li class="q">
+              <label>1. Tutor Details — Title</label>
+              <input type="text" name="tutor_title">
+            </li>
+            <li class="q">
+              <label>2. Tutor Details — First Name/s</label>
+              <input type="text" name="tutor_first">
+            </li>
+            <li class="q">
+              <label>3. Tutor Details — Last Name</label>
+              <input type="text" name="tutor_last">
+            </li>
+            <li class="q">
+              <label>4. Qualifications (in brief format, eg MSc PhD)</label>
+              <input type="text" name="tutor_qualifications">
+            </li>
+            <li class="q">
+              <label>5. Tutor Biography (c. 30–40 words)</label>
+              <textarea name="tutor_biography"></textarea>
+            </li>
+
+            <li class="q">
+              <label>6. Term 1 Dates</label>
+              <input type="text" name="term1_dates" placeholder="e.g. 01/09/2026 - 15/12/2026">
+            </li>
+
+            <li class="q">
+              <label>7. Time</label>
+              <input type="time" name="class_time">
+            </li>
+
+            <li class="q">
+              <label>8. Length of Meeting</label>
+              <input type="text" name="length_of_meeting" placeholder="e.g. 2 hours">
+            </li>
+
+            <li class="q">
+              <label>9. No. Meetings</label>
+              <input type="text" name="no_meetings">
+            </li>
+
+            <li class="q">
+              <label>10. Day</label>
+              <input type="text" name="class_day">
+            </li>
+
+            <li class="q">
+              <label>11. Class Maximum</label>
+              <input type="text" name="class_maximum">
+            </li>
+
+            <li class="q">
+              <label>12. Fee</label>
+              <input type="text" name="fee">
+            </li>
+
+            <li class="q">
+              <label>13. Finance code</label>
+              <input type="text" name="finance_code">
+            </li>
+
+            <li class="q">
+              <label>14. CATS Points at FHEQ 4 (if applicable)</label>
+              <input type="text" name="cats_points">
+            </li>
+          </ol>
+        </section>
+
+        <!-- PAGE 3 -->
+        <section class="page" data-page="3">
+          <h2 class="page-title">Page 3 — Short & Long Description; Programme Details</h2>
+          <ol class="questions">
+            <li class="q full">
+              <label>1. Short Description (Snippet) (~30–40 words; max 255 characters)</label>
+              <textarea name="short_description" maxlength="255"></textarea>
+            </li>
+
+            <li class="q full">
+              <label>2. Long Description (Overview) (used for the website)</label>
+              <textarea name="long_description"></textarea>
+            </li>
+
+            <li class="q">
+              <label>3. Programme Details — Term Start date</label>
+              <input type="date" name="programme_term_start">
+            </li>
+
+            <li class="q full">
+              <label>4. Programme Details — Weekly outline (Week 1–10)</label>
+              <div class="weeks-grid" id="weeksGrid">
+                <!-- week boxes inserted by JS -->
+              </div>
+              <div class="note">Please enter a short outline for each week in the boxes above.</div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- PAGE 4 -->
+        <section class="page" data-page="4">
+          <h2 class="page-title">Page 4 — Course Aims, Objectives, Levels & Assessment</h2>
+          <ol class="questions">
+            <li class="q">
+              <label>1. Course Aim (Brief statement defining the aim of the course)</label>
+              <textarea name="course_aim"></textarea>
+            </li>
+
+            <li class="q">
+              <label>2. Course Objectives (Please try to limit to three, numbered objectives)</label>
+              <div class="sub">
+                <label>2.1 Objective 1</label>
+                <input type="text" name="objective1">
+              </div>
+              <div class="sub">
+                <label>2.2 Objective 2</label>
+                <input type="text" name="objective2">
+              </div>
+              <div class="sub">
+                <label>2.3 Objective 3</label>
+                <input type="text" name="objective3">
+              </div>
+            </li>
+
+            <li class="q">
+              <label>3. Levels and Demands (background knowledge or experience required)</label>
+              <textarea name="levels_and_demands"></textarea>
+            </li>
+
+            <li class="q">
+              <label>4. Assessment and Teaching — Assessment Methods (describe coursework; if portfolio Option A, indicate number of elements, max 5)</label>
+              <textarea name="assessment_methods"></textarea>
+            </li>
+
+            <li class="q">
+              <label>5. Teaching Methods</label>
+              <textarea name="teaching_methods"></textarea>
+            </li>
+
+            <li class="q">
+              <label>6. Teaching Outcomes (try to limit these to three short statements)</label>
+              <div class="sub">
+                <label>6.1</label><input type="text" name="teaching_outcome1">
+              </div>
+              <div class="sub">
+                <label>6.2</label><input type="text" name="teaching_outcome2">
+              </div>
+              <div class="sub">
+                <label>6.3</label><input type="text" name="teaching_outcome3">
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- PAGE 5 -->
+        <section class="page" data-page="5">
+          <h2 class="page-title">Page 5 — Quality Assurance & Submit</h2>
+          <ol class="questions">
+            <li class="q">
+              <label>1. 5. Quality Assurance (label)</label>
+              <input type="text" name="qa_label" value="5. Quality Assurance">
+            </li>
+
+            <li class="q">
+              <label>2. Date checked</label>
+              <input type="date" name="qa_date_checked">
+            </li>
+
+            <li class="q">
+              <label>3. Signed off by (signature/print name)</label>
+              <input type="text" name="qa_signed_off_by">
+            </li>
+
+            <li class="q full">
+              <label>4. Optional: Webhook / Apps Script URL (paste URL here to POST JSON on submit)</label>
+              <input type="text" name="webhook_url" placeholder="https://script.google.com/macros/s/...">
+              <div class="small">If left empty, submission will download as a CSV file.</div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="actions">
+          <div><button type="button" id="prev" class="ghost">← Previous</button></div>
+          <div class="right">
+            <button type="button" id="download" class="ghost">Download CSV Template</button>
+            <button type="button" id="next">Next →</button>
+            <button type="submit" id="submit" style="display:none">Submit</button>
+          </div>
+        </div>
+
+      </form>
+
+      <div id="msg" class="small" style="margin-top:12px"></div>
+      <footer class="small">Source: IP Proposal Form 2. fileciteturn2file0</footer>
+    </main>
+  </div>
+
+<script>
+// insert weeks 1..10 boxes
+(function(){
+  const container = document.getElementById('weeksGrid');
+  let html='';
+  for(let i=1;i<=10;i++){
+    html += `<div class="week-box"><label style="font-weight:700">Week ${i}</label><textarea name="week${i}" style="width:100%;border:0;background:transparent;min-height:48px"></textarea></div>`;
+  }
+  container.innerHTML = html;
+})();
+
+// multi-page navigation
+const pages = Array.from(document.querySelectorAll('.page'));
+const prog = document.getElementById('prog');
+let current = 0;
+function show(n){
+  pages.forEach((p,i)=> p.classList.toggle('active', i===n));
+  current = n;
+  prog.style.width = Math.round(((n+1)/pages.length)*100) + '%';
+  // adjust buttons
+  document.getElementById('prev').style.display = n===0 ? 'none' : 'inline-block';
+  document.getElementById('next').style.display = n===pages.length-1 ? 'none' : 'inline-block';
+  document.getElementById('submit').style.display = n===pages.length-1 ? 'inline-block' : 'none';
+}
+show(0);
+
+document.getElementById('prev').addEventListener('click', ()=> show(Math.max(0,current-1)));
+document.getElementById('next').addEventListener('click', ()=> {
+  // basic validation: require course_title on page1 before moving forward
+  if(current===0){
+    const title = document.querySelector('input[name="course_title"]').value.trim();
+    if(!title){ document.getElementById('msg').textContent='Please complete Course Title before continuing.'; show(0); return; }
+  }
+  document.getElementById('msg').textContent='';
+  show(Math.min(pages.length-1, current+1));
+});
+
+// collect form data preserving order of elements in DOM
+function collectData(){
+  const data = {};
+  const elems = document.querySelectorAll('#proposalForm input, #proposalForm textarea, #proposalForm select');
+  elems.forEach(el=>{
+    if(!el.name) return;
+    data[el.name] = el.value || '';
+  });
+  return data;
+}
+
+// CSV helper
+function csvFromObj(obj){
+  const keys = Object.keys(obj);
+  const header = keys.map(k=>`"${k.replace(/"/g,'""')}"`).join(',');
+  const row = keys.map(k=>`"${String(obj[k]||'').replace(/"/g,'""')}"`).join(',');
+  return header + '\n' + row + '\n';
+}
+
+// download template
+document.getElementById('download').addEventListener('click', ()=>{
+  const sample = collectData();
+  Object.keys(sample).forEach(k=> sample[k]='');
+  const csv = csvFromObj(sample);
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='oxford-ip-proposal-template.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  document.getElementById('msg').textContent = 'Template downloaded.';
+});
+
+// submit handler
+document.getElementById('proposalForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  document.getElementById('msg').textContent='';
+  const data = collectData();
+  if(!data.course_title || data.course_title.trim()===''){
+    document.getElementById('msg').textContent='Please enter Course Title before submitting.';
+    show(0); return;
+  }
+  const webhook = (data.webhook_url || '').trim();
+  if(webhook){
+    try{
+      document.getElementById('msg').textContent='Sending to webhook...';
+      const res = await fetch(webhook, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+      if(res.ok){ document.getElementById('msg').textContent='Submission sent successfully.'; }
+      else { document.getElementById('msg').textContent='Webhook returned status ' + res.status + '. CSV fallback will download.'; const csv=csvFromObj(data); downloadCsv(csv); }
+    }catch(err){
+      document.getElementById('msg').textContent='Failed to send to webhook; CSV downloaded as fallback.'; const csv=csvFromObj(data); downloadCsv(csv);
+    }
+  } else {
+    const csv = csvFromObj(data); downloadCsv(csv); document.getElementById('msg').textContent='CSV downloaded. Please save or forward as required.';
+  }
+  document.getElementById('proposalForm').reset();
+  show(0);
+});
+
+function downloadCsv(csv){ const blob=new Blob([csv], {type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='oxford-ip-proposal-submission.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+</script>
+</body>
+</html>
